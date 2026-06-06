@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ludo Ladder Coins</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">2-4 player board game</p>
+          <h1>Ludo Ladder Coins</h1>
+        </div>
+        <div class="wallet" aria-live="polite">
+          <span>Bank</span>
+          <strong id="bankCoins">0</strong>
+        </div>
+      </section>
+
+      <section class="setup" id="setupPanel">
+        <div class="setup-copy">
+          <h2>Start a table</h2>
+          <p>Choose players, collect the joining bonus, then race in Ludo or climb through Snake & Ladder.</p>
+        </div>
+        <label>
+          Players
+          <select id="playerCount">
+            <option value="2">2 Players</option>
+            <option value="3">3 Players</option>
+            <option value="4" selected>4 Players</option>
+          </select>
+        </label>
+        <button id="joinBonusButton" type="button">Collect 100 Joining Bonus</button>
+        <button id="startButton" type="button">Start Game</button>
+      </section>
+
+      <section class="game">
+        <aside class="panel">
+          <div class="tabs" role="tablist" aria-label="Game mode">
+            <button class="tab active" id="ludoMode" type="button">Ludo</button>
+            <button class="tab" id="ladderMode" type="button">Snake & Ladder</button>
+          </div>
+
+          <div class="turn-card">
+            <span id="turnLabel">Collect bonus to begin</span>
+            <strong id="diceFace">-</strong>
+            <button id="rollButton" type="button" disabled>Roll Dice</button>
+            <p id="message">Welcome! Joining bonus gives every player coins.</p>
+          </div>
+
+          <div class="players" id="players"></div>
+          <button class="ghost" id="resetButton" type="button">New Table</button>
+        </aside>
+
+        <section class="board-wrap">
+          <div class="board ludo-board" id="ludoBoard" aria-label="Ludo board"></div>
+          <div class="board ladder-board hidden" id="ladderBoard" aria-label="Snake and ladder board"></div>
+        </section>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
